@@ -1,0 +1,193 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrahead %}
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block title %}Admin - Serendipity{% endblock %}
+
+{% block extrastyle %}
+<style>
+    :root {
+        --primary: #A2C11C;
+        --primary-dark: #8cae00;
+        --secondary: #A2C11C;
+        --accent: #a3b600;
+        --success: #4cc9f0;
+        --dark: #222831;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --admin-bg: #ffffff;
+        --admin-text: #2d3748;
+        --admin-light: #f7fafc;
+        --admin-border: #e2e8f0;
+        --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        --shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+        --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.16);
+        --radius: 16px;
+        --radius-lg: 24px;
+        --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--admin-light);
+        color: var(--admin-text);
+    }
+
+    /* Custom navbar styling for admin */
+    .custom-admin-header {
+        background: var(--gradient);
+        color: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: var(--radius);
+        text-align: center;
+    }
+
+    .custom-admin-header h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .custom-admin-header p {
+        margin: 5px 0 0 0;
+        opacity: 0.9;
+    }
+
+    /* Override admin styles to match site theme */
+    .module h2, .module caption, .inline-group h2 {
+        background: var(--primary);
+        color: white;
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .module {
+        background: white;
+        color: black;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border: none;
+    }
+
+    .content {
+        background: var(--admin-bg);
+        color: var(--admin-text);
+    }
+
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        background: var(--gradient);
+        border-color: var(--primary);
+        border-radius: 50px;
+        color: white;
+        transition: var(--transition);
+        border: none;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+    }
+
+    .button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    /* Nav global styling */
+    .nav-global {
+        background: var(--dark);
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-global ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .nav-global a {
+        color: var(--light);
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        padding: 0.5rem 0;
+        transition: var(--transition);
+    }
+
+    .nav-global a:hover, .nav-global a.active {
+        color: var(--primary);
+    }
+
+    .nav-global a::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--gradient);
+        border-radius: 4px;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s ease;
+    }
+
+    .nav-global a:hover::before, .nav-global a.active::before {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    /* Other overrides */
+    a {
+        color: var(--primary);
+    }
+
+    a:hover {
+        color: var(--primary-dark);
+    }
+
+    .breadcrumb {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--light);
+        border-radius: var(--radius);
+    }
+
+    .breadcrumb a {
+        color: var(--light);
+    }
+
+    .paginator {
+        background: black;
+        color: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div class="custom-admin-header">
+    <h1>Serendipity Admin</h1>
+    <p>Manage your portfolio and content</p>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<div class="nav-global">
+    <ul>
+        <li><a href="{% url 'admin:index' %}">Home</a></li>
+        {% if request.user.is_staff %}
+        <li><a href="{% url 'meetings' %}" class="{% if section == 'meetings' %}active{% endif %}">Meetings</a></li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

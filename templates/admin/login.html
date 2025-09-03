@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Login - Serendipity{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-section {
+        padding: 100px 0;
+        background: var(--admin-light);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        color: var(--admin-text);
+    }
+
+    .login-container {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .login-header {
+        background: var(--gradient);
+        color: white;
+        padding: 30px 40px;
+        text-align: center;
+    }
+
+    .login-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .login-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    .login-body {
+        padding: 40px;
+    }
+
+    .login-form .form-row {
+        margin-bottom: 20px;
+    }
+
+    .login-form label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e2e8f0;
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .login-form input[type="text"]:focus,
+    .login-form input[type="password"]:focus {
+        border-color: var(--primary);
+        outline: none;
+    }
+
+    .login-form input[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        background: var(--gradient);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .login-form input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .login-errors {
+        background: #fee;
+        color: #c33;
+        padding: 10px;
+        border-radius: var(--radius);
+        margin-bottom: 20px;
+        border-left: 4px solid #c33;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="login-section">
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1 class="login-title">Admin Login</h1>
+                <p class="login-subtitle">Access the Serendipity admin panel</p>
+            </div>
+
+            <div class="login-body">
+                {% if form.errors %}
+                    <div class="login-errors">
+                        <p>Your username and password didn't match. Please try again.</p>
+                    </div>
+                {% endif %}
+
+                {% if next %}
+                    {% if user.is_authenticated %}
+                        <p>Your account doesn't have access to this page. To proceed, please login with an account that has access.</p>
+                    {% else %}
+                        <p>Please login to see this page.</p>
+                    {% endif %}
+                {% endif %}
+
+                <form method="post" action="{% url 'admin:login' %}" class="login-form">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <label for="id_username">Username:</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="form-row">
+                        <label for="id_password">Password:</label>
+                        {{ form.password }}
+                    </div>
+                    <input type="submit" value="Log in">
+                    <input type="hidden" name="next" value="{{ next }}">
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

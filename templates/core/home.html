@@ -7,7 +7,7 @@
 <style>
     /* Enhanced Base Styles */
     .container {
-        max-width: 1280px;
+        max-width: 1000px;
         margin: 0 auto;
         padding: 0 20px;
     }
@@ -25,8 +25,8 @@
     }
 
     .section-title {
-        font-size: 3.2rem;
-        font-weight: 800;
+        font-size: 4.2rem;
+        font-weight: 1000;
         margin-bottom: 20px;
         position: relative;
         display: inline-block;
@@ -41,7 +41,7 @@
         color: var(--gray);
         max-width: 700px;
         margin: 30px auto 0;
-        font-weight: 300;
+        font-weight: 500;
         line-height: 1.6;
     }
 
@@ -120,18 +120,91 @@
         font-size: 1.2rem;
     }
 
-    /* Enhanced Hero Section */
-    .hero {
-        position: relative;
-        height: 100vh;
-        min-height: 800px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Full image background */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* fills without distortion */
+    filter: blur(3px);
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Content stays clear and above background */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background-image: url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        background-blend-mode: overlay;
+        background-size: cover;
+        background-position: center;
         color: white;
+        padding: 100px 0;
         text-align: center;
+        position: relative;
         overflow: hidden;
-        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+    }
+
+    #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background-image: url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        background-blend-mode: overlay;
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background-image: url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        background-blend-mode: overlay;
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
     }
 
     #particles-js {
@@ -701,6 +774,7 @@
 
     /* Responsive Design */
     @media (max-width: 1200px) {
+
         .hero-title {
             font-size: 3.5rem;
         }
@@ -921,14 +995,15 @@
 
 <!-- Hero Section with Particles -->
 <section class="hero">
+        <img src='https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80' alt="Background" class="hero-bg">
     <div id="particles-js"></div>
     <div class="container">
         <div class="hero-content">
-            <h1 class="hero-title">Creative <span class="highlight">Solutions</span> for Your Digital Presence</h1>
-            <p class="hero-subtitle">Freelance web development, design, and digital marketing services to bring your vision to life.</p>
+            <h1 style="color:#ffffff" class="hero-title">Creative <span class="highlight">Solutions</span> for Your Digital Presence</h1>
+            <p style="color:rgb(255, 255, 255);" class="hero-subtitle">Freelance web development, design, and digital marketing services to bring your vision to life.</p>
             <div class="hero-buttons">
-                <a href="{% url 'portfolio' %}" class="btn btn-primary">View My Work</a>
-                <a href="{% url 'contact' %}" class="btn btn-outline">Hire US!</a>
+                <a  style="color:white;" href="{% url 'portfolio' %}" class="btn btn-outline">View My Work</a>
+                <a style="color:white;" href="{% url 'contact' %}" class="btn btn-outline">Hire US!</a>
             </div>
         </div>
     </div>
@@ -938,7 +1013,7 @@
 <section class="services-preview section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Our <span class="highlight">Services</span></h2>
+            <h2 style="color:#000000;" class="section-title">Our <span class="highlight">Services</span></h2>
             <p class="section-description">Comprehensive solutions for your digital needs</p>
         </div>
         <div class="services-grid">
@@ -974,7 +1049,7 @@
 <section class="featured-projects section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <h2  style="color:#000000;" class="section-title">Featured <span class="highlight">Projects</span></h2>
             <p class="section-description">Some of our recent work</p>
         </div>
         <div class="projects-grid">
@@ -1079,7 +1154,7 @@
 <section class="testimonials section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Client <span class="highlight">Testimonials</span></h2>
+            <h2  style="color:#000000;" class="section-title">Client <span class="highlight">Testimonials</span></h2>
             <p class="section-description">What others are saying about my services</p>
         </div>
         <div class="testimonial-slider">

@@ -1,25 +1,28 @@
-# TODO: Fix Testimonials Slider Display Issue
+# CTA Background Images Update Plan
 
-## Tasks
-- [x] Analyze current testimonial slider CSS and JS implementation
-- [x] Fix container width and slide positioning to show one testimonial at a time
-- [x] Ensure proper flex layout for testimonial slides
-- [ ] Test swipe functionality to confirm single testimonial display
-- [ ] Verify responsive behavior across different screen sizes
-- [ ] Check if testimonials exist in database for testing
+## Overview
+Add different background images to all CTA sections across the portfolio website without changing existing styling.
 
-## Status
-- Current: CSS fixes applied - improved flex layout and container properties
+## Current CTA Sections Found:
+1. **templates/core/home.html** - Already has background image
+2. **templates/core/services.html** - Gradient background only
+3. **templates/core/portfolio.html** - Gradient background only
+4. **templates/core/about.html** - Gradient background only
 
-## Problem Description
-- Only one testimonial is showing but it's being cut/divided into 3 parts during swipes
-- Need to ensure single testimonial displays properly in one container
-- Swipe should transition smoothly between complete testimonials
+## Selected Background Images:
+1. **Home CTA**: Keep current or update to creative/freelance focused image
+2. **Services CTA**: Digital services/technology focused image
+3. **Portfolio CTA**: Creative showcase/portfolio focused image
+4. **About CTA**: Team/professional focused image
 
-## Changes Made:
-- **CSS Improvements:**
-  - Changed `width: 100%` to `min-width: 100%` on `.testimonial-slide` for better flex behavior
-  - Added `flex-basis: 100%` to ensure each slide takes full container width
-  - Added `box-sizing: border-box` to prevent padding issues
-  - Improved transition timing to `ease-in-out` for smoother animations
-  - Added `height: auto` to `.testimonial-slides` for dynamic content height
+## Implementation Steps:
+- [ ] Update services.html CTA section with services-focused background image
+- [ ] Update portfolio.html CTA section with portfolio-focused background image
+- [ ] Update about.html CTA section with team-focused background image
+- [ ] Optionally update home.html CTA section with different creative image
+- [ ] Test all changes to ensure styling remains intact
+
+## Background Images to Use:
+- Services: https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80
+- Portfolio: https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80
+- About: https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80

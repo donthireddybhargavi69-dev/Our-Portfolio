@@ -25,15 +25,25 @@ class Project(models.Model):
 
 class TeamMember(models.Model):
     name = models.CharField(max_length=100)
+    email = models.EmailField(blank=True, null=True)
     role = models.CharField(max_length=100)
     bio = models.TextField()
     image = models.ImageField(upload_to='team/', blank=True, null=True)
     education = models.TextField(blank=True, null=True)
     experience = models.TextField(blank=True, null=True)
     skills = models.TextField(blank=True, null=True)
-    
+
     def __str__(self):
         return self.name
+
+class Testimonial(models.Model):
+    name = models.CharField(max_length=100)
+    workplace = models.CharField(max_length=200)
+    feedback = models.TextField()
+    image = models.ImageField(upload_to='testimonials/', blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.workplace}"
 
 class ContactMessage(models.Model):
     INQUIRY_CHOICES = [

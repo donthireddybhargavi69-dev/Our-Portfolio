@@ -1,4 +1,6 @@
 from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
 from . import views
 from .views_team import team, team_member_portfolio
 
@@ -13,3 +15,7 @@ urlpatterns = [
     path('team/', team, name='team'),
     path('team/<str:member_name>/', team_member_portfolio, name='team_member_portfolio'),
 ]
+
+# Serve media files during development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

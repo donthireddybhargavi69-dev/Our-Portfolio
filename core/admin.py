@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import ContactMessage, Project, TeamMember, Meeting
+from .models import ContactMessage, Project, TeamMember, Meeting, Testimonial
 
 # Customize the admin site
 admin.site.site_header = "Serendipity Admin"
@@ -21,8 +21,8 @@ class ProjectAdmin(admin.ModelAdmin):
 
 @admin.register(TeamMember)
 class TeamMemberAdmin(admin.ModelAdmin):
-    list_display = ('name', 'role')
-    search_fields = ('name', 'role', 'bio', 'skills')
+    list_display = ('name', 'email', 'role')
+    search_fields = ('name', 'email', 'role', 'bio', 'skills')
 
 @admin.register(Meeting)
 class MeetingAdmin(admin.ModelAdmin):
@@ -30,3 +30,8 @@ class MeetingAdmin(admin.ModelAdmin):
     list_filter = ('date', 'created_at')
     search_fields = ('name', 'email', 'topic', 'notes')
     readonly_fields = ('created_at',)
+
+@admin.register(Testimonial)
+class TestimonialAdmin(admin.ModelAdmin):
+    list_display = ('name', 'workplace', 'feedback')
+    search_fields = ('name', 'workplace', 'feedback')

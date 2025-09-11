@@ -15,6 +15,7 @@ def get_team_members():
             if not any(m['name'] == member.name for m in team_members):
                 member_dict = {
                     'name': member.name,
+                    'email': member.email,
                     'role': member.role,
                     'bio': member.bio,
                     'image': member.image.url if member.image else 'images/profile.jpg',
@@ -70,6 +71,7 @@ def team_member_portfolio(request, member_name):
     # Prepare member data
     member_data = {
         'name': member.name,
+        'email': member.email,
         'role': member.role,
         'bio': member.bio,
         'image': member.image,

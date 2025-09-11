@@ -12,10 +12,13 @@ from django.contrib.admin.views.decorators import staff_member_required
 import json
 import logging
 
+from .models import Testimonial
+
 def home(request):
     # Get the 4 most recent projects
     projects = get_portfolio_projects()[:4]  # Only get the first 4 projects
-    return render(request, 'core/home.html', {'section': 'home', 'featured_projects': projects})
+    testimonials = Testimonial.objects.all()
+    return render(request, 'core/home.html', {'section': 'home', 'featured_projects': projects, 'testimonials': testimonials})
 
 def get_portfolio_projects():
     """Returns list of portfolio projects - used by both home and portfolio views"""

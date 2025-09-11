@@ -105,7 +105,7 @@
         }
         
         .page-title {
-            font-family: 'Playfair Display', serif;
+            /* Removed inline font-family to use base.html font-family */
             font-size: 5.5rem;
             font-weight: 900;
             margin-bottom: 1.5rem;
@@ -841,9 +841,9 @@
         
         <div class="projects-grid">
             {% for project in projects %}
+            {% with image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
             <div class="project-card" data-category="{{ project.category|slugify }}">
-                <div class="project-image" style="background-image: url('{% if project.external_image %}{{ project.image }}{% else %}{% static project.image %}{% endif %}'); background-size: cover; background-position: center;" 
-                     onerror="this.style.backgroundImage = 'url({% static project.fallback_image %})';">
+                <div class="project-image" style="background-image: url('{% static image_url %}'); background-size: cover; background-position: center;">
                     <div class="project-overlay">
                         <a href="#project-{{ forloop.counter }}" class="overlay-link project-modal-trigger">
                             <span class="overlay-icon"><i class="fas fa-eye"></i></span>
@@ -856,6 +856,7 @@
                     <p class="project-category">{{ project.category }}</p>
                 </div>
             </div>
+            {% endwith %}
             {% empty %}
             <div class="no-projects">
                 <p>No projects to display at the moment. Check back soon!</p>
@@ -867,6 +868,7 @@
 
 <!-- Project Modals -->
 {% for project in projects %}
+{% with modal_image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
 <div id="project-{{ forloop.counter }}" class="project-modal">
     <div style="color: var(--dark);" class="modal-content">
         <div class="modal-header">
@@ -875,9 +877,7 @@
         </div>
         <div class="modal-body">
             <div class="modal-image">
-                <img src="{% if project.external_image %}{{ project.image }}{% else %}{% static project.image %}{% endif %}" 
-                     alt="{{ project.title }}" loading="lazy" 
-                     onerror="this.src='{% static project.fallback_image %}'">
+                <img src="{% static modal_image_url %}" alt="{{ project.title }}" loading="lazy">
             </div>
             <div class="modal-details">
                 <div class="detail-item">
@@ -911,6 +911,7 @@
         </div>
     </div>
 </div>
+{% endwith %}
 {% endfor %}
 
 <!-- CTA Section -->

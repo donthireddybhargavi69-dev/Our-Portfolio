@@ -1,0 +1,15 @@
+Suggested images and videos for the hero background that suit the existing dark blue gradient overlay and style:
+
+1. Image: Modern tech workspace with blue tones
+   URL: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80
+
+2. Image: Abstract technology background with dark blue and purple hues
+   URL: https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80
+
+3. Image: Minimalist office desk with laptop and soft lighting
+   URL: https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80
+
+4. Video: Subtle tech animation loop (free on Pexels)
+   URL: https://player.vimeo.com/external/357349646.sd.mp4?s=3a7a3a7a3a7a3a7a3a7a3a7a3a7a3a7a3a7a3a7a&profile_id=164&oauth2_token_id=57447761
+
+You can replace the current hero background URL in your CSS with any of these image URLs or use the video URL as a video background with appropriate HTML and CSS changes.

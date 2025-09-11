@@ -51,7 +51,7 @@
             font-size: 5rem;
             font-weight: 800;
             margin-bottom: 1.5rem;
-            font-family: 'Playfair Display', serif;
+            /* Removed inline font-family to use base.html font-family */
             text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             line-height: 1.1;
             animation: fadeInUp 1s ease-out;
@@ -109,7 +109,7 @@
         margin-bottom: 1.5rem;
         position: relative;
         display: inline-block;
-        font-family: 'Playfair Display', serif;
+        /* Removed inline font-family to use base.html font-family */
     }
 
     .section-title::after {
@@ -951,7 +951,7 @@
         </div>
         
         <div class="pricing-note">
-            <p>All projects are unique. Contact me for a custom quote tailored to your specific requirements.</p>
+            <p>All projects are unique. Contact Us for a custom quote tailored to your specific requirements.</p>
         </div>
     </div>
 </section>
@@ -960,7 +960,7 @@
 <section style="color: var(--dark);" class="faq-section section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
+            <h2 style="color:white;" class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
             <p class="section-description">Common questions about my services</p>
         </div>
         
@@ -1024,7 +1024,7 @@
         <div class="cta-content">
             <h2 class="cta-title">Ready to start your project?</h2>
             <p class="cta-text">Let's discuss how I can help bring your vision to life!</p>
-            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Contact Me</a>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Contact Us</a>
         </div>
     </div>
 </section>

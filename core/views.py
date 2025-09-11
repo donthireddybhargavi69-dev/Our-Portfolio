@@ -19,167 +19,36 @@ def home(request):
 
 def get_portfolio_projects():
     """Returns list of portfolio projects - used by both home and portfolio views"""
-    projects = [
-        {
-            'title': 'Elegance E-commerce Platform',
-            'description': 'A sophisticated e-commerce solution for a high-end fashion retailer. This project features a responsive design, secure payment processing, inventory management, and a customer loyalty program.',
-            'image': 'https://images.pexels.com/photos/6214478/pexels-photo-6214478.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/3498db/ffffff?text=E-Commerce+Platform',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'Fashion Forward Inc.',
-            'completion_date': 'March 2025',
-            'technologies': ['Django', 'React', 'PostgreSQL', 'Stripe API', 'AWS'],
-            'website': 'https://fashionforward.example.com'
-        },
-        {
-            'title': 'FitTrack Mobile App UI',
-            'description': 'A comprehensive UI/UX redesign for a fitness tracking application, focusing on intuitive navigation and data visualization. The design includes custom workout planning interfaces, progress tracking dashboards, and social sharing capabilities.',
-            'image': 'https://images.pexels.com/photos/4482900/pexels-photo-4482900.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/e74c3c/ffffff?text=Mobile+App+UI',
-            'external_image': True,
-            'category': 'UI/UX Design',
-            'client': 'FitTrack Technologies',
-            'completion_date': 'January 2025',
-            'technologies': ['Figma', 'Adobe XD', 'Sketch', 'Principle', 'InVision'],
-            'website': 'https://fittrack.example.com'
-        },
-        {
-            'title': 'TechNova Corporate Rebrand',
-            'description': 'A complete brand identity overhaul for a technology consulting firm. The project included a new logo design, brand guidelines, marketing materials, and website redesign.',
-            'image': 'https://images.pexels.com/photos/6224/hands-people-woman-working.jpg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/9b59b6/ffffff?text=Brand+Identity',
-            'external_image': True,
-            'category': 'Branding',
-            'client': 'TechNova Solutions',
-            'completion_date': 'November 2024',
-            'technologies': ['Adobe Illustrator', 'Adobe Photoshop', 'InDesign', 'After Effects'],
-            'website': 'https://technova.example.com'
-        },
-        {
-            'title': 'ClientSync CRM System',
-            'description': 'A custom-built customer relationship management system for a sales team of 50+ representatives. Features include lead tracking, automated follow-ups, performance analytics, and integration with existing enterprise software.',
-            'image': 'https://images.pexels.com/photos/7654586/pexels-photo-7654586.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/34495e/ffffff?text=CRM+System',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'Global Sales Solutions',
-            'completion_date': 'February 2025',
-            'technologies': ['Python', 'Django', 'React', 'Redis', 'Docker', 'Kubernetes'],
-            'website': 'https://gss-crm.example.com'
-        },
-        {
-            'title': 'EcoTravel Booking Portal',
-            'description': 'A sustainable tourism booking platform focusing on eco-friendly accommodations and experiences. The project included a comprehensive search system, booking management, review system, and host dashboard.',
-            'image': 'https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/2ecc71/ffffff?text=Travel+Platform',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'EcoTravel Collective',
-            'completion_date': 'April 2025',
-            'technologies': ['Node.js', 'Express', 'MongoDB', 'Vue.js', 'Mapbox API', 'Digital Ocean'],
-            'website': 'https://ecotravel.example.com'
-        },
-        {
-            'title': 'FinBuddy Personal Finance App',
-            'description': 'A mobile application designed to help users track expenses, set budgets, and meet financial goals. The clean, intuitive interface makes complex financial data accessible and actionable.',
-            'image': 'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/f1c40f/ffffff?text=Finance+App',
-            'external_image': True,
-            'category': 'UI/UX Design',
-            'client': 'FinTech Innovations',
-            'completion_date': 'December 2024',
-            'technologies': ['Figma', 'Sketch', 'Protopie', 'Zeplin', 'After Effects'],
-            'website': 'https://finbuddy.example.com'
-        },
-        {
-            'title': 'Artisan Cafe Brand Identity',
-            'description': 'A comprehensive branding package for a new chain of specialty coffee shops. The project included logo design, packaging, interior design concepts, menu layouts, and marketing materials.',
-            'image': 'https://images.pexels.com/photos/1002740/pexels-photo-1002740.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/e67e22/ffffff?text=Cafe+Branding',
-            'external_image': True,
-            'category': 'Branding',
-            'client': 'Artisan Coffee Ventures',
-            'completion_date': 'October 2024',
-            'technologies': ['Adobe Illustrator', 'Adobe Photoshop', 'InDesign', 'Cinema 4D'],
-            'website': 'https://artisancafe.example.com'
-        },
-        {
-            'title': 'MediConnect Patient Portal',
-            'description': 'A secure healthcare platform connecting patients with medical providers. This HIPAA-compliant system includes appointment scheduling, secure messaging, prescription management, and medical record access.',
-            'image': 'https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/1abc9c/ffffff?text=Healthcare+Portal',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'MediConnect Health Systems',
-            'completion_date': 'May 2025',
-            'technologies': ['Angular', 'Node.js', 'PostgreSQL', 'Azure', 'OAuth 2.0'],
-            'website': 'https://mediconnect.example.com'
-        },
-        {
-            'title': 'Global Observer News Blog',
-            'description': 'A modern, responsive news blog website designed to deliver global insights and analysis. The clean, organized layout emphasizes readability and content discovery, featuring curated articles and trending topics.',
-            'image': 'https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/95a5a6/ffffff?text=News+Blog',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'Global Media Group',
-            'completion_date': 'June 2025',
-            'technologies': ['WordPress', 'Elementor', 'PHP', 'MySQL', 'JavaScript', 'AWS'],
-            'website': 'https://globalobserver.example.com'
-        },
-        {
-            'title': 'EduLearn Online Platform',
-            'description': 'A comprehensive e-learning platform designed to deliver interactive educational content to students worldwide. The system includes course management, progress tracking, interactive assessments, and community features.',
-            'image': 'https://images.pexels.com/photos/5905700/pexels-photo-5905700.jpeg?auto=compress&cs=tinysrgb&w=1000',
-            'fallback_image': 'https://via.placeholder.com/800x500/3498db/ffffff?text=Learning+Platform',
-            'external_image': True,
-            'category': 'Web Development',
-            'client': 'EduLearn International',
-            'completion_date': 'August 2025',
-            'technologies': ['React', 'Node.js', 'MongoDB', 'Express', 'WebRTC', 'Google Cloud'],
-            'website': 'https://edulearn.example.com'
-        }
-    ]
-    return projects
+    projects = Project.objects.all().order_by('-completion_date')
+    project_list = []
+    for project in projects:
+        project_list.append({
+            'title': project.title,
+            'description': project.description,
+            'image': project.image if project.external_image else project.image.url if project.image else '',
+            'fallback_image': project.fallback_image if project.fallback_image else 'https://via.placeholder.com/800x500/7f8c8d/ffffff?text=Project+Placeholder',
+            'external_image': project.external_image,
+            'category': project.category,
+            'client': project.client,
+            'completion_date': project.completion_date,
+            'technologies': project.technologies,
+            'website': project.website
+        })
+    return project_list
 
 def about(request):
-    team_members = [
-        {
-            'name': 'Akash',
-            'role': 'Full Stack Developer',
-            'bio': 'Passionate full-stack developer with expertise in creating responsive web applications using modern frameworks and tools.',
-            'image': 'images/profile.jpg',
-            'education': [
-                {'degree': 'B.Tech in Computer Science', 'institution': 'Anna University', 'year': '2021-2025'},
-                {'degree': 'Web Development Bootcamp', 'institution': 'Coding Academy', 'year': '2023'}
-            ],
-            'experience': [
-                {'position': 'Full Stack Developer', 'company': 'TechSolutions Inc.', 'duration': '2022-Present', 
-                 'description': 'Developing and maintaining web applications for clients across various industries.'},
-                {'position': 'Web Development Intern', 'company': 'InnovateTech', 'duration': '2021-2022',
-                 'description': 'Assisted in front-end development and UI/UX design for company projects.'}
-            ],
-            'skills': ['Python', 'Django', 'JavaScript', 'React', 'Node.js', 'SQL', 'Docker', 'AWS']
-        },
-        {
-            'name': 'Bhargavi',
-            'role': 'UI/UX Designer & Developer',
-            'bio': 'Creative designer with a strong focus on user experience and interface design, combining aesthetics with functionality.',
-            'image': 'images/profile2.jpg',
-            'education': [
-                {'degree': 'B.Tech in Computer Science', 'institution': 'Anna University', 'year': '2021-2025'},
-                {'degree': 'Web Development Bootcamp', 'institution': 'Coding Academy', 'year': '2023'}
-            ],
-            'experience': [
-                {'position': 'UI/UX Designer', 'company': 'CreativeMinds Studio', 'duration': '2023-Present',
-                 'description': 'Creating user-centered designs and interfaces for web and mobile applications.'},
-                {'position': 'Design Intern', 'company': 'VisualCrafts', 'duration': '2022-2023',
-                 'description': 'Collaborated on brand identity projects and assisted with website redesigns.'}
-            ],
-            'skills': ['UI Design', 'UX Research', 'Figma', 'Adobe XD', 'HTML/CSS', 'JavaScript', 'Prototyping', 'Wireframing']
-        }
-    ]
+    db_team_members = TeamMember.objects.all()
+    team_members = []
+    for member in db_team_members:
+        team_members.append({
+            'name': member.name,
+            'role': member.role,
+            'bio': member.bio,
+            'image': member.image.url if member.image else 'images/profile.jpg',
+            'education': member.education.split('\n') if member.education else [],
+            'experience': member.experience.split('\n') if member.experience else [],
+            'skills': [skill.strip() for skill in member.skills.split(',')] if member.skills else []
+        })
     return render(request, 'core/about.html', {'section': 'about', 'team_members': team_members})
 
 def services(request):
@@ -222,36 +91,52 @@ def contact(request):
         form = ContactForm(request.POST)
         if form.is_valid():
             contact_message = form.save()
-
-            # Decide which email to send to based on user preference
-            recipient_email = 'akashcse018@gmail.com' if contact_message.preferred_contact == 'email1' else 'rbhargavi846@gmail.com'
-
+            
+            # Get team member's email if specified, otherwise use Akash's email
+            recipient_email = 'akashcse018@gmail.com'  # Default to Akash's email
+            
+            # If a team member is specified, route to their email
+            if contact_message.team_member:
+                team_member_emails = {
+                    'Akash': 'akashcse018@gmail.com',
+                    'Bhargavi': 'rbhargavi846@gmail.com',
+                    'Sheik Mathar': 'sheik Mathar@example.com',
+                    'Gnanajothi': 'gnanajothi@example.com',
+                    'Praveen': 'praveen@example.com',
+                    'Sanjeev': 'sanjeev@example.com'
+                }
+                recipient_email = team_member_emails.get(contact_message.team_member, recipient_email)
+            
             # Send email notification
-            email_body = f'Name: {contact_message.name}\n'
-            email_body += f'Email: {contact_message.email}\n'
-            email_body += f'Inquiry Type: {contact_message.get_inquiry_type_display()}\n'
-            if contact_message.pricing_plan:
-                email_body += f'Pricing Plan: {contact_message.get_pricing_plan_display()}\n'
-            email_body += f'Message: {contact_message.message}'
-
             send_mail(
                 f'New Contact Form Submission: {contact_message.subject}',
-                email_body,
+                f'Name: {contact_message.name}\n'
+                f'Email: {contact_message.email}\n'
+                f'Team Member: {contact_message.team_member or "Not specified"}\n'
+                f'Department: {contact_message.get_department_display() or "Not specified"}\n'
+                f'Inquiry Type: {contact_message.get_inquiry_type_display()}\n'
+                f'Message: {contact_message.message}',
                 settings.DEFAULT_FROM_EMAIL,
                 [recipient_email],
                 fail_silently=False,
             )
-
+            
             messages.success(request, 'Your message has been sent successfully!')
             return redirect(reverse('contact'))
     else:
-        # Pre-fill form with pricing plan from GET parameter
         initial_data = {}
-        plan = request.GET.get('plan')
-        if plan in ['basic', 'professional', 'custom']:
-            initial_data['pricing_plan'] = plan
+        team_member = request.GET.get('team_member')
+        department = request.GET.get('department')
+        
+        if team_member:
+            initial_data['team_member'] = team_member
+            initial_data['subject'] = f'Interest in working with {team_member}'
+        
+        if department:
+            initial_data['department'] = department
+        
         form = ContactForm(initial=initial_data)
-
+    
     return render(request, 'core/contact.html', {'section': 'contact', 'form': form})
 
 @csrf_exempt

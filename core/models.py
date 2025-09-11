@@ -3,22 +3,23 @@ from django.utils import timezone
 
 class Project(models.Model):
     CATEGORY_CHOICES = [
-        ('web', 'Web Development'),
-        ('mobile', 'Mobile Development'),
-        ('design', 'UI/UX Design'),
-        ('branding', 'Branding'),
-        ('other', 'Other'),
+        ('Web Development', 'Web Development'),
+        ('UI/UX Design', 'UI/UX Design'),
+        ('Branding', 'Branding'),
     ]
-    
+
     title = models.CharField(max_length=200)
     description = models.TextField()
-    image = models.ImageField(upload_to='projects/', blank=True, null=True)
+    image = models.URLField(blank=True, null=True)
+    fallback_image = models.URLField(blank=True, null=True)
+    external_image = models.BooleanField(default=True)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
     client = models.CharField(max_length=200)
-    completion_date = models.DateField()
-    technologies = models.CharField(max_length=500)
+    completion_date = models.CharField(max_length=50)
+    technologies = models.JSONField(default=list)
     website = models.URLField(blank=True, null=True)
-    
+    team_member = models.ForeignKey('TeamMember', on_delete=models.SET_NULL, null=True, blank=True, related_name='projects')
+
     def __str__(self):
         return self.title
 
@@ -41,7 +42,12 @@ class ContactMessage(models.Model):
         ('collaboration', 'Collaboration'),
         ('job', 'Job Opportunity'),
     ]
-
+    DEPARTMENT_CHOICES = [
+        ('web', 'Web Development'),
+        ('data', 'Data Analytics'),
+        ('mobile', 'Mobile App Development'),
+        ('social', 'Social Media'),
+    ]
     PRICING_PLAN_CHOICES = [
         ('basic', 'Basic - ₹5000'),
         ('professional', 'Professional - ₹8000'),
@@ -60,6 +66,9 @@ class ContactMessage(models.Model):
         choices=[('email1', 'Business Email'), ('email2', 'Personal Email')],
         default='email1'
     )
+    team_member = models.CharField(max_length=100, blank=True, null=True)
+    department = models.CharField(max_length=20, choices=DEPARTMENT_CHOICES, blank=True, null=True)
+
 
     def __str__(self):
         return f"{self.name} - {self.subject}"

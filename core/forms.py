@@ -3,6 +3,34 @@ from django.forms.widgets import SelectDateWidget
 from .models import ContactMessage, Project, TeamMember, Meeting
 
 class ContactForm(forms.ModelForm):
+    TEAM_CHOICES = [
+        ('web', 'Web Development'),
+        ('data', 'Data Analytics'),
+        ('mobile', 'Mobile App Development'),
+        ('social', 'Social Media'),
+    ]
+
+    team_member = forms.ChoiceField(
+        choices=[
+            ('Akash', 'Akash (Web Developer)'),
+            ('Bhargavi', 'Bhargavi (Web Developer)'),
+            ('Sheik Mathar', 'Sheik Mathar (Data Analyst)'),
+            ('Gnanajyothi', 'Gnanajyothi (Mobile App Developer)'),
+            ('Praveen', 'Praveen (Social Media Manager)'),
+            ('Sanjeev', 'Sanjeev (Social Media Specialist)'),           
+            
+        ],
+        required=False,
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        label='Contact Team Member (optional)'
+    )
+
+    department = forms.ChoiceField(
+        choices=TEAM_CHOICES,
+        required=False,
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        label='Department (optional)'
+    )
     class Meta:
         model = ContactMessage
         fields = ['name', 'email', 'subject', 'message', 'inquiry_type', 'pricing_plan', 'preferred_contact']

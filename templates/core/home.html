@@ -13,7 +13,7 @@
     }
 
     body {
-        font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        /* Removed inline font-family to use base.html font-family */
         line-height: 1.7;
         color: var(--dark);
         background-color: var(--light);
@@ -150,7 +150,11 @@
         color: white;
         text-align: center;
         overflow: hidden;
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%),
+            url('https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
     }
 
     #particles-js {
@@ -368,7 +372,7 @@
 
     .projects-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(4, 2fr);
         gap: 35px;
         margin-bottom: 60px;
         position: relative;
@@ -1002,9 +1006,9 @@
         </div>
         <div class="projects-grid">
             {% for project in featured_projects %}
+            {% with image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
             <div class="project-card">
-                <div class="project-image" style="background-image: url('{% if project.external_image %}{{ project.image }}{% else %}{% static project.image %}{% endif %}'); background-size: cover; background-position: center;" 
-                     onerror="this.style.backgroundImage = 'url({% if project.external_image %}{{ project.fallback_image }}{% else %}{% static project.fallback_image %}{% endif %})';">
+                <div class="project-image" style="background-image: url('{% static image_url %}'); background-size: cover; background-position: center;">
                     <div class="project-overlay">
                         <a href="#project-featured-{{ forloop.counter }}" class="overlay-link project-modal-trigger">
                             <span class="overlay-icon"><i class="fas fa-eye"></i></span>
@@ -1017,6 +1021,7 @@
                     <p class="project-category">{{ project.category }}</p>
                 </div>
             </div>
+            {% endwith %}
             {% endfor %}
         </div>
         <div class="section-footer">
@@ -1027,6 +1032,7 @@
 
 <!-- Project Modals for Featured Projects -->
 {% for project in featured_projects %}
+{% with modal_image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
 <div id="project-featured-{{ forloop.counter }}" class="project-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -1035,9 +1041,7 @@
         </div>
         <div class="modal-body">
             <div class="modal-image">
-                <img src="{% if project.external_image %}{{ project.image }}{% else %}{% static project.image %}{% endif %}" 
-                     alt="{{ project.title }}" loading="lazy" 
-                     onerror="this.src='{% if project.external_image %}{{ project.fallback_image }}{% else %}{% static project.fallback_image %}{% endif %}'">
+                <img src="{% static modal_image_url %}" alt="{{ project.title }}" loading="lazy">
             </div>
             <div class="modal-details">
                 <div class="detail-item">
@@ -1071,6 +1075,7 @@
         </div>
     </div>
 </div>
+{% endwith %}
 {% endfor %}
 
 <!-- Stats Section -->

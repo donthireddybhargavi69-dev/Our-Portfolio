@@ -45,6 +45,21 @@
     background: linear-gradient(135deg, #25d366, #128c7e);
 }
 
+/* Back to Top Button */
+.back-to-top-btn {
+    background: linear-gradient(135deg, #A2C11C, #8cae00);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.back-to-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
 /* Call Button */
 .call-btn {
     background: linear-gradient(135deg, #4caf50, #388e3c);
@@ -156,11 +171,16 @@
 </style>
 
 <div class="floating-buttons">
+    <!-- Back to Top -->
+    <a href="#" class="floating-btn back-to-top-btn" data-tooltip="Back to Top" aria-label="Back to top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
     <!-- Call Us -->
     <a href="tel:+91 9843464180" class="floating-btn call-btn" data-tooltip="Call Us Now" aria-label="Call us">
         <i class="fas fa-phone"></i>
     </a>
-    
+
     <!-- WhatsApp -->
     <a href="https://wa.me/+91 9843464180" class="floating-btn whatsapp-btn" data-tooltip="Chat on WhatsApp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
         <i class="fab fa-whatsapp"></i>
@@ -170,18 +190,40 @@
 <script>
 // Enhanced Floating Buttons Script
 document.addEventListener('DOMContentLoaded', function() {
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    // Back to top functionality
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Show/hide back to top button on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+    }
+
     // Add click tracking for analytics
     document.querySelectorAll('.floating-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             // You can add Google Analytics tracking here
             console.log('Floating button clicked:', this.getAttribute('data-tooltip'));
         });
-        
+
         // Add touch feedback for mobile
         btn.addEventListener('touchstart', function() {
             this.style.transform = 'scale(0.95)';
         });
-        
+
         btn.addEventListener('touchend', function() {
             this.style.transform = '';
         });

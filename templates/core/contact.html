@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Contact Me - Portfolio & Freelance Services{% endblock %}
+{% block title %}Contact Us - Portfolio & Freelance Services{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -37,7 +37,7 @@
         font-size: 4.5rem;
         font-weight: 800;
         margin-bottom: 1.5rem;
-        font-family: 'Playfair Display', serif;
+        /* Removed inline font-family to use base.html font-family */
         text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         animation: fadeInUp 1s ease-out;
     }
@@ -96,7 +96,7 @@
         font-size: 2.5rem;
         font-weight: 800;
         margin-bottom: 1.5rem;
-        font-family: 'Playfair Display', serif;
+        /* Removed inline font-family to use base.html font-family */
         position: relative;
         display: inline-block;
     }
@@ -501,7 +501,7 @@
     .map-content h3 {
         font-size: 2.2rem;
         margin-bottom: 15px;
-        font-family: 'Playfair Display', serif;
+        /* Removed inline font-family to use base.html font-family */
     }
 
     .map-content p {
@@ -516,7 +516,7 @@
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
         border-radius: 12px;
         border: none;
-        font-family: 'Poppins', sans-serif;
+        /* Removed inline font-family to use base.html font-family */
     }
 
     .flatpickr-months {
@@ -1405,7 +1405,7 @@ document.addEventListener('DOMContentLoaded', function() {
             onReady: function(selectedDates, dateStr, instance) {
                 // Custom styling for the calendar
                 const calendar = instance.calendarContainer;
-                calendar.style.fontFamily = "'Poppins', sans-serif";
+                // Removed inline font-family to use base.html font-family
             },
             onMonthChange: function(selectedDates, dateStr, instance) {
                 // Allow infinite scrolling through months and years

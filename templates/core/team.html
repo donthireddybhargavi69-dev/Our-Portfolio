@@ -1,521 +1,195 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Our Team - Portfolio & Freelance Services{% endblock %}
+{% block title %}Our Team - Professionals Behind The Work{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/team.css' %}">
 <style>
+
 :root {
     --primary: #A2C11C;
     --primary-dark: #8cae00;
-    --secondary: #A2C11C;
-    --accent: #a3b600;
-    --success: #4cc9f0;
     --dark: #222831;
-    --light: #f8f9fa;
     --gray: #6c757d;
-    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    --shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.16);
+    --light: #f8f9fa;
     --radius: 16px;
-    --radius-lg: 24px;
-    --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    --shadow: 0 8px 25px rgba(0,0,0,0.06);
+    --shadow-lg: 0 15px 45px rgba(0,0,0,0.12);
+    --transition: all .35s ease;
 }
 
-/* Page Header with Creative Design */
-.page-header {
+/* Header */
+.team-header {
+    background: linear-gradient(135deg, rgba(162,193,28,0.15), rgba(255,255,255,0.3));
     text-align: center;
-    padding: 100px 0 80px;
-    background: linear-gradient(135deg, rgba(162, 193, 28, 0.1) 0%, rgba(162, 193, 28, 0.05) 100%);
+    padding: 110px 20px 90px;
     position: relative;
     overflow: hidden;
 }
 
-.page-header::before {
-    content: '';
+.team-header::after {
+    content: "";
     position: absolute;
-    top: -50px;
-    right: -50px;
-    width: 200px;
-    height: 200px;
+    width: 220px;
+    height: 220px;
+    background: rgba(162,193,28,0.12);
+    top: -60px;
+    right: -60px;
     border-radius: 50%;
-    background: rgba(162, 193, 28, 0.1);
 }
 
-.page-header::after {
-    content: '';
-    position: absolute;
-    bottom: -30px;
-    left: -30px;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: rgba(162, 193, 28, 0.1);
-}
-
-.page-title {
-    font-size: 3.5rem;
-    margin-bottom: 20px;
+.team-header-title {
+    font-size: 3.2rem;
     font-weight: 800;
     color: var(--dark);
-    position: relative;
-    z-index: 2;
 }
 
-.page-title .highlight {
+.team-header-title span {
     color: var(--primary);
-    position: relative;
-    display: inline-block;
 }
 
-.page-title .highlight::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 100%;
-    height: 8px;
-    background: var(--gradient);
-    border-radius: 4px;
-    z-index: -1;
-}
-
-.page-subtitle {
-    font-size: 1.3rem;
+.team-header-sub {
     color: var(--gray);
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1;
-    position: relative;
-    z-index: 2;
+    font-size: 1.3rem;
+    margin-top: 10px;
 }
 
-/* Team Section Styling */
+/* Team Section */
 .team-section {
     padding: 80px 0;
-    background: var(--light);
-    position: relative;
 }
 
-.team-row-container {
-    width: 100%;
-    overflow-x: auto;
-    padding: 30px 0;
-    position: relative;
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
 }
 
-.team-row-container::-webkit-scrollbar {
-    height: 8px;
-}
-
-.team-row-container::-webkit-scrollbar-track {
-    background: rgba(162, 193, 28, 0.1);
-    border-radius: 10px;
-}
-
-.team-row-container::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border-radius: 10px;
-}
-
-.team-row {
+/* Team Card */
+.team-card {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 30px;
-    padding: 20px 10px;
-}
-
-.team-member-compact {
-    flex: 0 0 auto;
-    width: 320px;
+    align-items: center;
+    gap: 25px;
     background: white;
+    padding: 25px;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     transition: var(--transition);
-    overflow: hidden;
-    position: relative;
+    border-left: 6px solid var(--primary);
 }
 
-.team-member-compact::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--gradient);
-}
-
-.team-member-compact:hover {
-    transform: translateY(-10px) scale(1.02);
+.team-card:hover {
+    transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
 }
 
-.compact-image {
-    position: relative;
-    height: 240px;
-    overflow: hidden;
-}
-
-.compact-image img {
-    width: 100%;
-    height: 100%;
+/* Photo */
+.team-photo img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
     object-fit: cover;
-    transition: transform 0.7s ease;
-}
-
-.team-member-compact:hover .compact-image img {
-    transform: scale(1.1);
-}
-
-.compact-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to top, rgba(34, 40, 49, 0.9) 0%, transparent 100%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    opacity: 0;
+    border: 4px solid white;
+    box-shadow: 0 0 25px rgba(162,193,28,0.35);
     transition: var(--transition);
-    padding: 30px;
 }
 
-.team-member-compact:hover .compact-overlay {
-    opacity: 1;
+.team-card:hover .team-photo img {
+    transform: scale(1.04);
 }
 
-.view-profile-btn {
-    color: white;
-    padding: 12px 25px;
-    background: var(--primary);
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: 600;
-    transform: translateY(20px);
-    transition: var(--transition);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.team-member-compact:hover .view-profile-btn {
-    transform: translateY(0);
-}
-
-.compact-content {
-    padding: 25px;
-}
-
-.compact-name {
-    margin: 0 0 8px 0;
+/* Text */
+.team-info h3 {
+    margin: 0;
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--dark);
 }
 
-.compact-name a {
-    color: var(--dark);
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.compact-name a:hover {
-    color: var(--primary);
-}
-
-.compact-role {
-    color: var(--primary);
-    margin: 0 0 15px 0;
+.team-info p {
+    margin: 5px 0 0;
     font-size: 1rem;
+    color: var(--primary);
     font-weight: 600;
 }
 
-.member-bio {
-    color: var(--gray);
-    line-height: 1.2;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
-}
-
-.compact-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 25px;
-}
-
-.compact-skill {
-    background: rgba(162, 193, 28, 0.1);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    color: var(--primary-dark);
-    font-weight: 500;
-}
-
-.compact-hire-btn {
-    display: flex;
+/* Profile Button */
+.view-profile {
+    margin-top: 12px;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-align: center;
-    padding: 12px 20px;
-    background: var(--gradient);
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
+    gap: 6px;
+    font-size: .9rem;
+    color: var(--primary-dark);
     font-weight: 600;
-    font-size: 0.95rem;
+    text-decoration: none;
     transition: var(--transition);
-    box-shadow: 0 5px 15px rgba(162, 193, 28, 0.3);
 }
 
-.compact-hire-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(162, 193, 28, 0.4);
+.view-profile:hover {
+    color: var(--primary);
+    transform: translateX(3px);
 }
 
-/* Decorative Elements */
-.floating-shapes {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.shape {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.1;
-    background: var(--primary);
-}
-
-.shape-1 {
-    width: 80px;
-    height: 80px;
-    top: 10%;
-    left: 5%;
-    animation: float 8s ease-in-out infinite;
-}
-
-.shape-2 {
-    width: 60px;
-    height: 60px;
-    top: 70%;
-    right: 5%;
-    animation: float 10s ease-in-out infinite 1s;
-}
-
-.shape-3 {
-    width: 40px;
-    height: 40px;
-    bottom: 20%;
-    left: 10%;
-    animation: float 12s ease-in-out infinite 2s;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-20px) rotate(10deg);
-    }
-    100% {
-        transform: translateY(0) rotate(0deg);
-    }
-}
-
-/* Section Title Decoration */
-.section-title-decoration {
-    text-align: center;
-    margin-bottom: 50px;
-    position: relative;
-}
-
-.section-title-decoration::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: var(--gradient);
-    margin: 15px auto 0;
-    border-radius: 2px;
-}
-
-/* Responsive Design */
+/* Responsive */
 @media (max-width: 992px) {
-    .page-title {
-        font-size: 2.8rem;
-    }
-    
-    .team-member-compact {
-        width: 280px;
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    .page-header {
-        padding: 80px 0 60px;
-    }
-    
-    .page-title {
-        font-size: 2.3rem;
-    }
-    
-    .page-subtitle {
-        font-size: 1.1rem;
-        padding: 0 20px;
-    }
-    
-    .team-member-compact {
-        width: 260px;
-    }
-    
-    .compact-image {
-        height: 200px;
+    .team-grid {
+        grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 576px) {
-    .page-title {
-        font-size: 2rem;
-    }
-    
-    .team-section {
-        padding: 60px 0;
-    }
-    
-    .team-row {
-        gap: 20px;
-    }
-    
-    .compact-content {
-        padding: 20px;
-    }
-    
-    .compact-name {
-        font-size: 1.2rem;
-    }
-}
-
-/* Animation for cards on load */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.team-member-compact {
-    animation: fadeInUp 0.6s ease forwards;
-    opacity: 0;
-}
-
-.team-member-compact:nth-child(1) { animation-delay: 0.1s; }
-.team-member-compact:nth-child(2) { animation-delay: 0.2s; }
-.team-member-compact:nth-child(3) { animation-delay: 0.3s; }
-.team-member-compact:nth-child(4) { animation-delay: 0.4s; }
-.team-member-compact:nth-child(5) { animation-delay: 0.5s; }
-.team-member-compact:nth-child(6) { animation-delay: 0.6s; }
 </style>
 {% endblock %}
 
+
 {% block content %}
-<section class="page-header">
-    <div class="floating-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-    </div>
-    <div class="container">
-        <h1 style="color:white;" class="page-title">Meet Our <span class="highlight">Team</span></h1>
-        <p class="page-subtitle">A diverse group of professionals dedicated to delivering excellence</p>
-    </div>
+
+<section class="team-header">
+    <h1 class="team-header-title">Meet Our <span>Team</span></h1>
+    <p class="team-header-sub">Professionals dedicated to delivering excellence</p>
 </section>
 
-<section class="team-section section">
+
+<section class="team-section">
     <div class="container">
-        <div  style="color:#A2C11C;" class="section-title-decoration">
-            <h2>Our Creative Experts</h2>
-        </div>
-        <div class="team-row-container">
-            <div class="team-row">
-                {% for member in team_members %}
-                <div class="team-member-compact">
-                    <div class="compact-image">
-                        {% if member.image and member.image.url %}
-                        <img src="{{ member.image.url }}" alt="{{ member.name }}" onerror="this.src='{% static 'images/default-user.jpg' %}'">
-                        {% else %}
-                            <img src="{% static 'images/default-user.jpg' %}" alt="{{ member.name }}">
-                        {% endif %}
-                        <div class="compact-overlay">
-                            <a href="{% url 'team_member_portfolio' member_name=member.name|lower|slugify %}" class="view-profile-btn">
-                                <i class="fas fa-user-circle"></i> View Full Profile
-                            </a>
-                        </div>
-                    </div>
-                    <div class="compact-content">
-                        <h3 class="compact-name">
-                            <a href="{% url 'team_member_portfolio' member_name=member.name|lower|slugify %}">{{ member.name }}</a>
-                        </h3>
-                        <p class="compact-role">{{ member.role }}</p>
-                        <p class="member-bio">{{ member.bio|truncatewords:15 }}</p>
-                        
-                        <div class="compact-skills">
-                            {% for skill in member.skills|slice:":3" %}
-                                <span class="compact-skill">{{ skill }}</span>
-                            {% endfor %}
-                            {% if member.skills|length > 3 %}
-                                <span class="compact-skill">+{{ member.skills|length|add:"-3" }} more</span>
-                            {% endif %}
-                        </div>
-                        
-                        <a href="{% url 'contact' %}?team_member={{ member.name|urlencode }}&department={{ member.department|default:''|urlencode }}" class="compact-hire-btn">
-                            <i class="fas fa-handshake"></i> Hire Me
-                        </a>
-                    </div>
+
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-card">
+                
+                <!-- Photo -->
+                <div class="team-photo">
+                    {% if member.image and member.image.url %}
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}"
+                         onerror="this.src='{% static 'images/default-user.jpg' %}'">
+                    {% else %}
+                    <img src="{% static 'images/default-user.jpg' %}" alt="{{ member.name }}">
+                    {% endif %}
                 </div>
-                {% endfor %}
+
+                <!-- Text -->
+                <div class="team-info">
+                    <h3>{{ member.name }}</h3>
+                    <p>{{ member.role }}</p>
+
+                    <!-- Profile Page -->
+                    <a href="{% url 'team_member_portfolio' member_name=member.name|lower|slugify %}" 
+                       class="view-profile">
+                       View Profile <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
             </div>
+            {% endfor %}
         </div>
+
     </div>
 </section>
-{% endblock %}
 
-{% block extra_js %}
-<script>
-    // Add scroll animation for team members
-    document.addEventListener('DOMContentLoaded', function() {
-        const teamRow = document.querySelector('.team-row');
-        
-        // Add horizontal scroll with mouse wheel
-        teamRow.addEventListener('wheel', function(e) {
-            if (e.deltaY !== 0) {
-                e.preventDefault();
-                this.scrollLeft += e.deltaY;
-            }
-        });
-        
-        // Add keyboard navigation
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'ArrowLeft') {
-                teamRow.scrollLeft -= 100;
-            } else if (e.key === 'ArrowRight') {
-                teamRow.scrollLeft += 100;
-            }
-        });
-    });
-</script>
 {% endblock %}

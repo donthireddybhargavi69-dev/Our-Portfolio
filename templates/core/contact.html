@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load project_tags %}
 
 {% block title %}Contact Us - Portfolio & Freelance Services{% endblock %}
 
@@ -1098,42 +1099,95 @@
     <div class="container">
         <div class="contact-container">
             <div class="contact-info">
-                <h2 style="color: var(--dark);" class="section-title">Contact <span class="highlight">Information</span></h2>
-                <p class="contact-description">Fill out the form or reach out directly through any of these channels:</p>
+                {% if selected_member %}
+                <!-- Banner showing selected developer -->
+                <div style="background: linear-gradient(135deg, rgba(162, 193, 28, 0.15) 0%, rgba(76, 201, 240, 0.15) 100%); 
+                            border: 2px solid var(--primary); border-radius: var(--radius); 
+                            padding: 20px; margin-bottom: 30px; text-align: center;">
+                    <h3 style="color: var(--primary); margin-bottom: 5px; font-weight: 700;">
+                        <i class="fas fa-user-circle"></i> You are contacting
+                    </h3>
+                    <p style="color: var(--dark); font-weight: 600; font-size: 1.2rem; margin: 0;">{{ selected_member.name }}</p>
+                </div>
+                {% endif %}
+
+                <h2 style="color: var(--dark);" class="section-title">
+                    {% if selected_member %}
+                    {{ selected_member.name }}'s <span class="highlight">Contact</span>
+                    {% else %}
+                    Contact <span class="highlight">Information</span>
+                    {% endif %}
+                </h2>
+                <p class="contact-description">
+                    {% if selected_member %}
+                    Reach out directly to {{ selected_member.name }} through any of these channels:
+                    {% else %}
+                    Fill out the form or reach out directly through any of these channels:
+                    {% endif %}
+                </p>
                 
                 <div class="info-items">
+                    <!-- Email Section -->
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="info-content">
                             <h3 class="info-title">Email</h3>
-                            <p class="info-text"><a href="mailto:akashcse018@gmail.com">akashcse018@gmail.com</a> (BUSINESS)</p>
-                            <p class="info-text"><a href="mailto:rbhargavi846@gmail.com">rbhargavi846@gmail.com</a> (PERSONAL)</p>
+                            {% if selected_member and selected_member.email %}
+                                <p class="info-text"><a href="mailto:{{ selected_member.email }}">{{ selected_member.email }}</a></p>
+                            {% else %}
+                                <p class="info-text"><a href="mailto:akashcse018@gmail.com">akashcse018@gmail.com</a> (BUSINESS)</p>
+                                <p class="info-text"><a href="mailto:rbhargavi846@gmail.com">rbhargavi846@gmail.com</a> (PERSONAL)</p>
+                            {% endif %}
                         </div>
                     </div>
                     
+                    <!-- Phone & WhatsApp Section -->
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-phone-alt"></i>
                         </div>
                         <div class="info-content">
                             <h3 class="info-title">Phone & WhatsApp</h3>
-                            <p class="info-text"><a href="tel:+919843464180">+91 98434 64180</a> <a href="https://wa.me/919843464180" class="whatsapp-link"><i class="fab fa-whatsapp"></i></a></p>
-                            <p class="info-text"><a href="tel:+918074101457">+91 80741 01457</a> <a href="https://wa.me/918074101457" class="whatsapp-link"><i class="fab fa-whatsapp"></i></a></p>
+                            {% if selected_member and selected_member.phone %}
+                                <p class="info-text">
+                                    <a href="tel:{{ selected_member.phone }}">{{ selected_member.phone }}</a> 
+                                    <a href="https://wa.me/{{ selected_member.phone|clean_phone }}" class="whatsapp-link" target="_blank">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </p>
+                            {% else %}
+                                <p class="info-text"><a href="tel:+919843464180">+91 98434 64180</a> <a href="https://wa.me/919843464180" class="whatsapp-link" target="_blank"><i class="fab fa-whatsapp"></i></a></p>
+                                <p class="info-text"><a href="tel:+918074101457">+91 80741 01457</a> <a href="https://wa.me/918074101457" class="whatsapp-link" target="_blank"><i class="fab fa-whatsapp"></i></a></p>
+                            {% endif %}
                         </div>
                     </div>
                     
+                    <!-- Location Section -->
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="info-content">
                             <h3 class="info-title">Location</h3>
-                            <p class="info-text"><a href="https://maps.google.com/?q=Coimbatore,Tamil+Nadu,India" target="_blank">Coimbatore, TN, India <i class="fas fa-external-link-alt fa-xs"></i></a></p>
+                            {% if selected_member and selected_member.location %}
+                                <p class="info-text">
+                                    <a href="https://maps.google.com/?q={{ selected_member.location|urlencode }}" target="_blank">
+                                        {{ selected_member.location }} <i class="fas fa-external-link-alt fa-xs"></i>
+                                    </a>
+                                </p>
+                            {% else %}
+                                <p class="info-text">
+                                    <a href="https://maps.google.com/?q=Coimbatore,Tamil+Nadu,India" target="_blank">
+                                        Coimbatore, TN, India <i class="fas fa-external-link-alt fa-xs"></i>
+                                    </a>
+                                </p>
+                            {% endif %}
                         </div>
                     </div>
                     
+                    <!-- Business Hours Section -->
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fas fa-clock"></i>

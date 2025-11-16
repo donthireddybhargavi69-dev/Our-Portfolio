@@ -21,8 +21,23 @@ class ProjectAdmin(admin.ModelAdmin):
 
 @admin.register(TeamMember)
 class TeamMemberAdmin(admin.ModelAdmin):
-    list_display = ('name', 'email', 'role')
+    list_display = ('name', 'email', 'phone', 'role', 'location')
     search_fields = ('name', 'email', 'role', 'bio', 'skills')
+    readonly_fields = ('slug',)
+    
+    fieldsets = (
+        ('Basic Information', {
+            'fields': ('name', 'slug', 'role', 'bio', 'image')
+        }),
+        ('Contact Details', {
+            'fields': ('email', 'phone', 'location'),
+            'description': 'These details will appear on the Contact page when users select this team member.'
+        }),
+        ('Professional Information', {
+            'fields': ('education', 'experience', 'skills'),
+            'classes': ('collapse',)
+        }),
+    )
 
 @admin.register(Meeting)
 class MeetingAdmin(admin.ModelAdmin):

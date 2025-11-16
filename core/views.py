@@ -90,6 +90,16 @@ def portfolio(request):
     return render(request, 'core/portfolio.html', {'section': 'portfolio', 'projects': projects})
 
 def contact(request):
+    selected_member = None
+    member_slug = request.GET.get('member')
+    
+    # Try to fetch the selected member if slug is provided
+    if member_slug:
+        try:
+            selected_member = TeamMember.objects.get(slug=member_slug)
+        except TeamMember.DoesNotExist:
+            selected_member = None
+    
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
@@ -100,15 +110,12 @@ def contact(request):
             
             # If a team member is specified, route to their email
             if contact_message.team_member:
-                team_member_emails = {
-                    'Akash': 'akashcse018@gmail.com',
-                    'Bhargavi': 'rbhargavi846@gmail.com',
-                    'Sheik Mathar': 'sheik Mathar@example.com',
-                    'Gnanajothi': 'gnanajothi@example.com',
-                    'Praveen': 'praveen@example.com',
-                    'Sanjeev': 'sanjeev@example.com'
-                }
-                recipient_email = team_member_emails.get(contact_message.team_member, recipient_email)
+                try:
+                    team_member_obj = TeamMember.objects.get(name=contact_message.team_member)
+                    if team_member_obj.email:
+                        recipient_email = team_member_obj.email
+                except TeamMember.DoesNotExist:
+                    pass
             
             # Send email notification
             send_mail(
@@ -128,19 +135,19 @@ def contact(request):
             return redirect(reverse('contact'))
     else:
         initial_data = {}
-        team_member = request.GET.get('team_member')
-        department = request.GET.get('department')
         
-        if team_member:
-            initial_data['team_member'] = team_member
-            initial_data['subject'] = f'Interest in working with {team_member}'
-        
-        if department:
-            initial_data['department'] = department
+        # If a team member is selected, pre-fill the subject and team_member fields
+        if selected_member:
+            initial_data['team_member'] = selected_member.name
+            initial_data['subject'] = f'Message for {selected_member.name}'
         
         form = ContactForm(initial=initial_data)
     
-    return render(request, 'core/contact.html', {'section': 'contact', 'form': form})
+    return render(request, 'core/contact.html', {
+        'section': 'contact',
+        'form': form,
+        'selected_member': selected_member
+    })
 
 @csrf_exempt
 @require_POST

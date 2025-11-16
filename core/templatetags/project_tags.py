@@ -31,3 +31,19 @@ def get_project_placeholder(project_title):
         return 'images/project-placeholder-corporate.svg'
     else:
         return 'images/project-placeholder-branding.svg'
+
+@register.filter
+def clean_phone(phone_number):
+    """
+    Removes spaces, hyphens, and special characters from phone number.
+    Useful for creating WhatsApp links.
+    
+    Example:
+    '+91 98434 64180' -> '+919843464180'
+    """
+    if not phone_number:
+        return ''
+    # Remove spaces, hyphens, parentheses, and dots
+    import re
+    cleaned = re.sub(r'[\s\-\(\)\.]', '', str(phone_number))
+    return cleaned

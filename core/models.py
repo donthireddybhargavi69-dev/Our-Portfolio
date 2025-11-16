@@ -26,15 +26,24 @@ class Project(models.Model):
 class TeamMember(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(blank=True, null=True)
+    phone = models.CharField(max_length=20, blank=True, null=True, help_text="Phone number for contact (e.g., +91 98434 64180)")
     role = models.CharField(max_length=100)
     bio = models.TextField()
     image = models.ImageField(upload_to='team/', blank=True, null=True)
     education = models.TextField(blank=True, null=True)
     experience = models.TextField(blank=True, null=True)
     skills = models.TextField(blank=True, null=True)
+    location = models.CharField(max_length=200, blank=True, null=True, help_text="City/Location for this team member (e.g., Coimbatore, TN, India)")
+    slug = models.SlugField(unique=True, blank=True, null=True, help_text="URL-friendly identifier (auto-generated from name)")
 
     def __str__(self):
         return self.name
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from django.utils.text import slugify
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
 class Testimonial(models.Model):
     name = models.CharField(max_length=100)

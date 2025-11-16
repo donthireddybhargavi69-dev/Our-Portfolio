@@ -889,6 +889,22 @@
                 grid-template-columns: repeat(1, 1fr);
             }
         }
+
+        /* Soft Glow Hover Effect */
+.team-member-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(162,193,28,0.25);
+}
+
+/* Glow Anim on Images */
+.member-image img {
+    transition: 0.4s ease;
+}
+
+.member-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(162,193,28,0.55);
+}
     </style>
 </head>
 <body>
@@ -957,61 +973,64 @@
             </div>
         </div>
     </section>
+<!-- Team Section -->
+<section class="team-section section" style="background-color: #f8f9fa;">
+    <div class="container">
 
-    <!-- Team Section -->
-    <section class="team-section section" style="background-color: #f8f9fa;">
-        <div class="container">
-            <h2 class="section-title text-center animate">Our <span style="color:#A2C11C" class="highlight">Team</span></h2>
-            <div class="team-grid">
-                {% for member in team_members %}
-                <div class="team-member-card animate" style="background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: var(--transition);">
-                    <div class="member-image" style="height: 250px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; position: relative;">
-                        {% if member.image %}
-                        <img src="{{ member.image }}" alt="{{ member.name }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% else %}
-                        <i class="fas fa-user" style="font-size: 4rem; color: white;"></i>
-                        {% endif %}
+        <!-- Short Creative Caption -->
+        <h2 class="section-title text-center animate">
+            Meet Our <span style="color:#A2C11C" class="highlight">Team</span>
+        </h2>
+
+        <p class="text-center animate" 
+           style="max-width: 600px; margin: 0 auto 30px; 
+                  font-size: 1.1rem; color: var(--gray); font-weight:600;">
+            The minds that bring innovation to life — one idea, one line of code at a time.
+        </p>
+
+        <!-- Team Grid -->
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-member-card animate"
+                 style="background: white; border-radius: var(--radius); 
+                        box-shadow: 0 10px 25px rgba(162,193,28,0.15); 
+                        overflow: hidden; transition: var(--transition);
+                        padding: 20px; display:flex; align-items:center; gap:20px;">
+
+                <!-- Profile Picture -->
+                <div class="member-image">
+                    {% if member.image %}
+                    <img src="{{ member.image }}" alt="{{ member.name }}"
+                         style="width:100px; height:100px; border-radius:50%;
+                                object-fit:cover; box-shadow:0 0 20px rgba(162,193,28,0.4); 
+                                border:4px solid white;">
+                    {% else %}
+                    <div style="width:100px; height:100px; border-radius:50%;
+                                background: var(--primary); display:flex;
+                                align-items:center; justify-content:center;
+                                box-shadow:0 0 20px rgba(162,193,28,0.4);">
+                        <i class="fas fa-user" style="font-size:2.8rem; color:white;"></i>
                     </div>
-                    <div class="member-info" style="padding: 30px;">
-                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: var(--dark);">{{ member.name }}</h3>
-                        <p style="color: var(--primary); font-weight: 600; margin-bottom: 15px;">{{ member.role }}</p>
-                        <p style="color: var(--gray); margin-bottom: 20px;">{{ member.bio }}</p>
-                        {% if member.education %}
-                        <div class="member-section">
-                            <h4 style="font-size: 1rem; color: var(--dark); margin-bottom: 10px;"><i class="fas fa-graduation-cap"></i> Education</h4>
-                            <ul style="list-style: none; padding: 0;">
-                                {% for edu in member.education %}
-                                <li style="color: var(--gray); margin-bottom: 5px;">{{ edu }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-                        {% if member.experience %}
-                        <div class="member-section" style="margin-top: 20px;">
-                            <h4 style="font-size: 1rem; color: var(--dark); margin-bottom: 10px;"><i class="fas fa-briefcase"></i> Experience</h4>
-                            <ul style="list-style: none; padding: 0;">
-                                {% for exp in member.experience %}
-                                <li style="color: var(--gray); margin-bottom: 5px;">{{ exp }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-                        {% if member.skills %}
-                        <div class="member-section" style="margin-top: 20px;">
-                            <h4 style="font-size: 1rem; color: var(--dark); margin-bottom: 10px;"><i class="fas fa-tools"></i> Skills</h4>
-                            <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-                                {% for skill in member.skills %}
-                                <span style="background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">{{ skill }}</span>
-                                {% endfor %}
-                            </div>
-                        </div>
-                        {% endif %}
-                    </div>
+                    {% endif %}
                 </div>
-                {% endfor %}
+
+                <!-- Text (Name + Role) -->
+                <div class="member-info" style="text-align:left;">
+                    <h3 style="font-size:1.2rem; margin-bottom:5px; color:var(--dark);">
+                        {{ member.name }}
+                    </h3>
+                    <p style="color:var(--primary); font-weight:600; font-size:0.95rem;">
+                        {{ member.role }}
+                    </p>
+                </div>
+
             </div>
+            {% endfor %}
         </div>
-    </section>
+    </div>
+</section>
+
+
 
     <!-- Client Testimonials -->
     <section class="testimonials-section section">

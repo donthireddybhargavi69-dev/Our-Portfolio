@@ -23,6 +23,7 @@ from core import views
 urlpatterns = [
     path('admin/meetings/', admin.site.admin_view(views.meetings), name='meetings'),
     path('admin/', admin.site.urls),
+    path('accounts/', include('allauth.urls')),  # Add allauth URLs for Google OAuth
     path('', include('core.urls')),
 ]
 

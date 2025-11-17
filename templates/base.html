@@ -1,4 +1,5 @@
 {% load static %}
+{% load socialaccount %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -183,6 +184,20 @@
         .nav-menu a.active .nav-dot {
             opacity: 1;
             transform: scale(1);
+        }
+
+        .nav-divider {
+            opacity: 0.3;
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            white-space: nowrap;
         }
 
         .nav-menu a::before {
@@ -646,6 +661,32 @@
                      <li><a href="{% url 'admin:index' %}">Admin</a></li>
                     {% if request.user.is_staff %}
                     <li><a href="{% url 'meetings' %}" class="{% if section == 'meetings' %}active{% endif %}">Meetings</a></li>
+                    {% endif %}
+                    
+                    <!-- Authentication Section -->
+                    {% if user.is_authenticated %}
+                    <li class="nav-divider">|</li>
+                    <li class="user-menu">
+                        <span style="margin-right: 10px; color: var(--primary); font-weight: 600;">
+                            {{ user.first_name|default:user.username }}
+                        </span>
+                        <a href="{% url 'account_logout' %}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            Logout
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="nav-divider">|</li>
+                    <li>
+                        {% if google_oauth_available %}
+                        <a href="{% provider_login_url 'google' %}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fab fa-google"></i> Login
+                        </a>
+                        {% else %}
+                        <a href="{% url 'account_login' %}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        {% endif %}
+                    </li>
                     {% endif %}
                 </ul>
             </div>

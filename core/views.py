@@ -9,11 +9,13 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 import json
 import logging
 
 from .models import Testimonial
 
+@login_required(login_url='/accounts/login/')
 def home(request):
     # Get the 4 most recent projects
     projects = get_portfolio_projects()[:4]  # Only get the first 4 projects
@@ -39,6 +41,7 @@ def get_portfolio_projects():
         })
     return project_list
 
+@login_required(login_url='/accounts/login/')
 def about(request):
     db_team_members = TeamMember.objects.all()
     team_members = []
@@ -54,6 +57,7 @@ def about(request):
         })
     return render(request, 'core/about.html', {'section': 'about', 'team_members': team_members})
 
+@login_required(login_url='/accounts/login/')
 def services(request):
     return render(request, 'core/services.html', {'section': 'services'})
 
@@ -85,10 +89,12 @@ def get_fallback_image(project_title):
     else:
         return 'https://via.placeholder.com/800x500/7f8c8d/ffffff?text=Project+Placeholder'
 
+@login_required(login_url='/accounts/login/')
 def portfolio(request):
     projects = get_portfolio_projects()
     return render(request, 'core/portfolio.html', {'section': 'portfolio', 'projects': projects})
 
+@login_required(login_url='/accounts/login/')
 def contact(request):
     selected_member = None
     member_slug = request.GET.get('member')

@@ -72,6 +72,7 @@ def team_member_portfolio(request, member_name):
     member_data = {
         'name': member.name,
         'email': member.email,
+        'admin_email': member.admin_email,
         'role': member.role,
         'bio': member.bio,
         'image': member.image,

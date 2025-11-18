@@ -12,6 +12,7 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('schedule-meeting/', views.schedule_meeting, name='schedule_meeting'),
     path('meetings/', views.meetings, name='meetings'),
+    path('edit-profile/', views.edit_profile, name='edit_profile'),
     path('team/', team, name='team'),
     path('team/<str:member_name>/', team_member_portfolio, name='team_member_portfolio'),
 ]

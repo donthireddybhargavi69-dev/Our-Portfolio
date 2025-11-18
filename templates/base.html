@@ -655,12 +655,13 @@
                     <li><a href="{% url 'home' %}" class="{% if section == 'home' %}active{% endif %}">Home</a></li>
                     <li><a href="{% url 'about' %}" class="{% if section == 'about' %}active{% endif %}">About</a></li>
                     <li><a href="{% url 'services' %}" class="{% if section == 'services' %}active{% endif %}">Services</a></li>
-                    <li><a href="{% url 'portfolio' %}" class="{% if section == 'portfolio' %}active{% endif %}">Portfolio</a></li>
-                    <li><a href="{% url 'team' %}" class="{% if section == 'team' %}active{% endif %}">Team</a></li>
+                    <li><a href="{% url 'portfolio' %}" class="{% if section == 'portfolio' %}active{% endif %}">Portfolio & Team</a></li>
                     <li><a href="{% url 'contact' %}" class="{% if section == 'contact' %}active{% endif %}">Contact</a></li>
-                     <li><a href="{% url 'admin:index' %}">Admin</a></li>
+                    {% if request.user.is_superuser %}
+                    <li><a href="{% url 'admin:index' %}">Admin</a></li>
+                    {% endif %}
                     {% if request.user.is_staff %}
-                    <li><a href="{% url 'meetings' %}" class="{% if section == 'meetings' %}active{% endif %}">Meetings</a></li>
+                    <li><a href="{% url 'edit_profile' %}" class="{% if section == 'profile' %}active{% endif %}">Edit Profile</a></li>
                     {% endif %}
                     
                     <!-- Authentication Section -->

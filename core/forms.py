@@ -75,6 +75,23 @@ class TeamMemberForm(forms.ModelForm):
             'skills': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
         }
 
+class TeamMemberEditForm(forms.ModelForm):
+    class Meta:
+        model = TeamMember
+        fields = ['name', 'email', 'phone', 'role', 'bio', 'image', 'education', 'experience', 'skills', 'location']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Full Name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Email'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Phone Number'}),
+            'role': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your Role'}),
+            'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': 'Bio'}),
+            'image': forms.FileInput(attrs={'class': 'form-control'}),
+            'education': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Education (one per line)'}),
+            'experience': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Experience (one per line)'}),
+            'skills': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Skills (comma-separated)'}),
+            'location': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Location'}),
+        }
+
 class MeetingForm(forms.ModelForm):
     class Meta:
         model = Meeting

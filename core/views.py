@@ -1,8 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib import messages
-from .forms import ContactForm, MeetingForm
+from .forms import ContactForm, MeetingForm, TeamMemberEditForm
 from django.urls import reverse
 from .models import Project, TeamMember, Meeting
 from django.http import JsonResponse
@@ -27,11 +27,16 @@ def get_portfolio_projects():
     projects = Project.objects.all().order_by('-completion_date')
     project_list = []
     for project in projects:
+        # Get main image URL (full-size for modal)
+        main_image_url = project.image.url if project.image else ''
+        # Get fallback image URL (for card preview)
+        fallback_image_url = project.fallback_image.url if project.fallback_image else 'https://via.placeholder.com/800x500/7f8c8d/ffffff?text=Project+Placeholder'
+        
         project_list.append({
             'title': project.title,
             'description': project.description,
-            'image': project.image if project.external_image else project.image.url if project.image else '',
-            'fallback_image': project.fallback_image if project.fallback_image else 'https://via.placeholder.com/800x500/7f8c8d/ffffff?text=Project+Placeholder',
+            'image': main_image_url,
+            'fallback_image': fallback_image_url,
             'external_image': project.external_image,
             'category': project.category,
             'client': project.client,
@@ -92,7 +97,24 @@ def get_fallback_image(project_title):
 @login_required(login_url='/accounts/login/')
 def portfolio(request):
     projects = get_portfolio_projects()
-    return render(request, 'core/portfolio.html', {'section': 'portfolio', 'projects': projects})
+    
+    # Get team members data for the portfolio page
+    db_team_members = TeamMember.objects.all()
+    team_members = []
+    for member in db_team_members:
+        team_members.append({
+            'name': member.name,
+            'email': member.email,
+            'role': member.role,
+            'bio': member.bio,
+            'image': member.image,
+        })
+    
+    return render(request, 'core/portfolio.html', {
+        'section': 'portfolio', 
+        'projects': projects,
+        'team_members': team_members
+    })
 
 @login_required(login_url='/accounts/login/')
 def contact(request):
@@ -158,58 +180,135 @@ def contact(request):
 @csrf_exempt
 @require_POST
 def schedule_meeting(request):
-    """AJAX view to handle meeting scheduling"""
+    """AJAX view to handle meeting scheduling - allows unauthenticated users to request meetings"""
     logger = logging.getLogger(__name__)
     try:
         data = json.loads(request.body)
-
-
-
         form = MeetingForm(data)
 
-        # Debug logging
-        logger.info(f"Received data: {data}")
+        logger.info(f"Received meeting request: {data}")
         if not form.is_valid():
             logger.error(f"Form errors: {form.errors}")
-            logger.error(f"Non-field errors: {form.non_field_errors()}")
+            return JsonResponse({
+                'success': False,
+                'errors': form.errors
+            })
 
         if form.is_valid():
-            meeting = form.save()
+            # Save the meeting to the database
+            meeting = form.save(commit=False)
+            
+            # Generate Google Meet URL
+            from .meeting_utils import generate_google_meet_url
+            meet_result = generate_google_meet_url(
+                meeting_title=meeting.topic,
+                meeting_date=meeting.date,
+                meeting_time=meeting.time,
+                meeting_email=meeting.email,
+                meeting_notes=meeting.notes
+            )
+            
+            # Store the Google Calendar event link
+            if meet_result.get('success') or meet_result.get('url'):
+                meeting.google_meet_url = meet_result.get('url')
+                logger.info(f"Google Calendar event created: {meet_result.get('event_id')}")
+                logger.info(f"Event link: {meet_result.get('url')}")
+            else:
+                logger.warning(f"Failed to create calendar event: {meet_result.get('error')}")
+            
+            # Now save the meeting with the URL
+            meeting.save()
+            logger.info(f"Meeting saved to database with ID: {meeting.id}")
 
-            # Send confirmation email
-            email_body = f"""
-            Meeting Scheduled Successfully!
+            # Email to the user (meeting requester)
+            user_email_body = f"""
+Hello {meeting.name},
 
-            Details:
-            Name: {meeting.name}
-            Email: {meeting.email}
-            Topic: {meeting.topic}
-            Date: {meeting.date}
-            Time: {meeting.time}
+Thank you for requesting a meeting with us! We've received your meeting request and will get back to you shortly.
+
+Meeting Details:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Topic: {meeting.topic}
+Requested Date: {meeting.date.strftime('%A, %B %d, %Y')}
+Requested Time: {meeting.time.strftime('%I:%M %p')} IST
+Your Email: {meeting.email}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Event Link: {meeting.google_meet_url if meeting.google_meet_url else 'Will be sent after confirmation'}
+
+Additional Notes: {meeting.notes if meeting.notes else 'None provided'}
+
+You will receive a calendar invitation with the Google Meet link shortly. 
+You can also use the link above to access the meeting details in Google Calendar.
+
+Best regards,
+Serendipity Team
             """
 
-            if meeting.notes:
-                email_body += f"Notes: {meeting.notes}\n"
+            # Email to admins
+            admin_email_body = f"""
+New Meeting Request Received!
 
-            email_body += "\nWe'll send you a calendar invite shortly."
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Requester Name: {meeting.name}
+Requester Email: {meeting.email}
+Meeting Topic: {meeting.topic}
+Requested Date: {meeting.date.strftime('%A, %B %d, %Y')}
+Requested Time: {meeting.time.strftime('%I:%M %p')} IST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+Calendar Event Link: {meeting.google_meet_url if meeting.google_meet_url else 'Creating event...'}
+
+Additional Notes:
+{meeting.notes if meeting.notes else 'None provided'}
+
+The calendar event has been automatically created and is in your Google Calendar.
+You can access it via the link above to add a Google Meet call or reschedule if needed.
+
+Action Required:
+1. Review the meeting request
+2. Accept/Confirm the calendar invitation in your Google Calendar
+3. Optional: Add Google Meet conference to the event if not already present
+4. Send confirmation to {meeting.email}
+
+You can manage this request in the admin panel.
+            """
+
+            # Send confirmation email to user
             try:
                 send_mail(
-                    f'Meeting Scheduled: {meeting.topic}',
-                    email_body,
+                    f'Meeting Request Received: {meeting.topic}',
+                    user_email_body,
                     settings.DEFAULT_FROM_EMAIL,
                     [meeting.email],
                     fail_silently=False,
                 )
+                logger.info(f"User confirmation email sent to {meeting.email}")
             except Exception as email_error:
-                # Log email error but don't fail the meeting scheduling
-                logger.warning(f"Failed to send confirmation email: {str(email_error)}")
+                logger.warning(f"Failed to send user confirmation email: {str(email_error)}")
+
+            # Send notification email to all admin/superusers
+            try:
+                from django.contrib.auth.models import User
+                admin_emails = User.objects.filter(is_superuser=True).values_list('email', flat=True)
+                
+                if admin_emails:
+                    send_mail(
+                        f'New Meeting Request: {meeting.topic}',
+                        admin_email_body,
+                        settings.DEFAULT_FROM_EMAIL,
+                        list(admin_emails),
+                        fail_silently=False,
+                    )
+                    logger.info(f"Admin notification emails sent to {len(admin_emails)} admin(s)")
+            except Exception as email_error:
+                logger.warning(f"Failed to send admin notification emails: {str(email_error)}")
 
             return JsonResponse({
                 'success': True,
-                'message': 'Meeting scheduled successfully! Check your email for confirmation.',
+                'message': 'Meeting request submitted successfully! We\'ll send you a confirmation email with the Google Meet link shortly.',
                 'meeting_id': meeting.id,
-                'redirect_url': reverse('meetings')
+                'meet_url': meeting.google_meet_url,
             })
         else:
             return JsonResponse({
@@ -235,3 +334,31 @@ def meetings(request):
     """Admin view to display all scheduled meetings"""
     meetings_list = Meeting.objects.all().order_by('-created_at')
     return render(request, 'core/meetings.html', {'meetings': meetings_list})
+
+@staff_member_required
+def edit_profile(request):
+    """Allow admin to edit their own team member profile"""
+    # Try to find the team member profile associated with this admin's email
+    admin_email = request.user.email
+    
+    try:
+        team_member = TeamMember.objects.get(admin_email=admin_email)
+    except TeamMember.DoesNotExist:
+        messages.error(request, 'Your profile has not been set up yet. Please contact the site administrator.')
+        return redirect('home')
+    
+    if request.method == 'POST':
+        form = TeamMemberEditForm(request.POST, request.FILES, instance=team_member)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Your profile has been updated successfully!')
+            return redirect('edit_profile')
+    else:
+        form = TeamMemberEditForm(instance=team_member)
+    
+    return render(request, 'core/edit_profile.html', {
+        'form': form,
+        'team_member': team_member,
+        'section': 'profile'
+    })
+

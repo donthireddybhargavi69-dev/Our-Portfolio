@@ -10,8 +10,8 @@ class Project(models.Model):
 
     title = models.CharField(max_length=200)
     description = models.TextField()
-    image = models.URLField(blank=True, null=True)
-    fallback_image = models.URLField(blank=True, null=True)
+    image = models.ImageField(upload_to='projects/', blank=True, null=True)
+    fallback_image = models.ImageField(upload_to='projects/', blank=True, null=True)
     external_image = models.BooleanField(default=True)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
     client = models.CharField(max_length=200)
@@ -26,6 +26,7 @@ class Project(models.Model):
 class TeamMember(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(blank=True, null=True)
+    admin_email = models.EmailField(unique=True, blank=True, null=True, help_text="Email of the admin who manages this profile")
     phone = models.CharField(max_length=20, blank=True, null=True, help_text="Phone number for contact (e.g., +91 98434 64180)")
     role = models.CharField(max_length=100)
     bio = models.TextField()
@@ -93,12 +94,21 @@ class ContactMessage(models.Model):
         return f"{self.name} - {self.subject}"
 
 class Meeting(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending - Awaiting Confirmation'),
+        ('confirmed', 'Confirmed - Meet Link Sent'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
+    ]
+    
     name = models.CharField(max_length=100)
     email = models.EmailField()
     topic = models.CharField(max_length=200)
-    notes = models.TextField(default='')
+    notes = models.TextField(default='', blank=True)
     date = models.DateField()
     time = models.TimeField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    google_meet_url = models.URLField(blank=True, null=True, help_text="Google Meet link for this meeting")
     created_at = models.DateTimeField(default=timezone.now)
 
     def __str__(self):

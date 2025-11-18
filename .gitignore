@@ -65,6 +65,12 @@ Thumbs.db
 .env.local
 .env.*.local
 
+# OAuth & Credentials (NEVER commit these!)
+core/credentials.json
+core/token.pickle
+*.pickle
+*.json.bak
+
 # Coverage reports
 htmlcov/
 .tox/

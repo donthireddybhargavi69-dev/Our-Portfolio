@@ -845,9 +845,8 @@
         
         <div class="projects-grid">
             {% for project in projects %}
-            {% with image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
             <div class="project-card" data-category="{{ project.category|slugify }}">
-                <div class="project-image" style="background-image: url('{% static image_url %}'); background-size: cover; background-position: center;">
+                <div class="project-image" style="background-image: url('{{ project.fallback_image }}'); background-size: cover; background-position: center;">
                     <div class="project-overlay">
                         <a href="#project-{{ forloop.counter }}" class="overlay-link project-modal-trigger">
                             <span class="overlay-icon"><i class="fas fa-eye"></i></span>
@@ -860,7 +859,6 @@
                     <p class="project-category">{{ project.category }}</p>
                 </div>
             </div>
-            {% endwith %}
             {% empty %}
             <div class="no-projects">
                 <p>No projects to display at the moment. Check back soon!</p>
@@ -872,7 +870,6 @@
 
 <!-- Project Modals -->
 {% for project in projects %}
-{% with modal_image_url=project.external_image|default:project.image|default:'images/project1.jpg' %}
 <div id="project-{{ forloop.counter }}" class="project-modal">
     <div style="color: var(--dark);" class="modal-content">
         <div class="modal-header">
@@ -881,7 +878,7 @@
         </div>
         <div class="modal-body">
             <div class="modal-image">
-                <img src="{% static modal_image_url %}" alt="{{ project.title }}" loading="lazy">
+                <img src="{{ project.image }}" alt="{{ project.title }}" loading="lazy">
             </div>
             <div class="modal-details">
                 <div class="detail-item">
@@ -915,7 +912,6 @@
         </div>
     </div>
 </div>
-{% endwith %}
 {% endfor %}
 
 <!-- CTA Section -->
@@ -925,6 +921,58 @@
             <h2 class="cta-title">Like what you see?</h2>
             <p class="cta-text">Let's work together on your next project!</p>
             <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Get in Touch</a>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section style="padding: 100px 0; background: #f8f9fa;">
+    <div class="container">
+        <h2 style="font-size: 3rem; margin-bottom: 50px; text-align: center; color: var(--dark);">
+            Meet Our <span style="color: var(--primary);">Team</span>
+        </h2>
+        <p style="text-align: center; color: var(--gray); font-size: 1.3rem; margin-bottom: 50px;">
+            Professionals dedicated to delivering excellence
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+            {% for member in team_members %}
+            <div style="display: flex; align-items: center; gap: 25px; background: white; padding: 25px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); transition: all 0.35s ease; border-left: 6px solid var(--primary);" 
+                 onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 45px rgba(0,0,0,0.12)'" 
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.06)'">
+                
+                <!-- Photo -->
+                <div>
+                    {% if member.image and member.image.url %}
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}"
+                         style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 0 25px rgba(162,193,28,0.35); transition: all 0.35s ease;"
+                         onerror="this.src='{% static 'images/default-user.jpg' %}'"
+                         onmouseover="this.style.transform='scale(1.04)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                    {% else %}
+                    <img src="{% static 'images/default-user.jpg' %}" alt="{{ member.name }}"
+                         style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 0 25px rgba(162,193,28,0.35); transition: all 0.35s ease;"
+                         onmouseover="this.style.transform='scale(1.04)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                    {% endif %}
+                </div>
+
+                <!-- Text -->
+                <div>
+                    <h3 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: var(--dark);">{{ member.name }}</h3>
+                    <p style="margin: 5px 0 0; font-size: 1rem; color: var(--primary); font-weight: 600;">{{ member.role }}</p>
+
+                    <!-- Profile Link -->
+                    <a href="{% url 'team_member_portfolio' member_name=member.name|lower|slugify %}" 
+                       style="margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--primary-dark); font-weight: 600; text-decoration: none; transition: all 0.35s ease;"
+                       onmouseover="this.style.color='var(--primary)'; this.style.transform='translateX(3px)'"
+                       onmouseout="this.style.color='var(--primary-dark)'; this.style.transform='translateX(0)'">
+                       View Profile <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
         </div>
     </div>
 </section>

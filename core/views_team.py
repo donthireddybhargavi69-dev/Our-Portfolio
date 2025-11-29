@@ -1,5 +1,10 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib import messages
+from django.urls import reverse
 from .models import TeamMember, Project
+from .forms import ContactForm
 
 def get_team_members():
     """Returns list of all team members with their details"""
@@ -76,6 +81,7 @@ def team_member_portfolio(request, member_name):
         'role': member.role,
         'bio': member.bio,
         'image': member.image,
+        'slug': member.slug,
         'education': member.education.split('\n') if member.education else [],
         'experience': member.experience.split('\n') if member.experience else [],
         'skills': [skill.strip() for skill in member.skills.split(',') if skill.strip()],
@@ -106,4 +112,55 @@ def team_member_portfolio(request, member_name):
     return render(request, 'core/team_member_portfolio.html', {
         'section': 'team',
         'member': member_data
+    })
+
+def developer_contact(request, member_slug):
+    """Display dedicated contact page for a specific developer"""
+    try:
+        member = TeamMember.objects.get(slug=member_slug)
+    except TeamMember.DoesNotExist:
+        return redirect('contact')
+    
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            contact_message = form.save(commit=False)
+            # Set the team member for this message
+            contact_message.team_member = member.name
+            contact_message.save()
+            
+            # Get team member's email, fallback to default
+            recipient_email = member.email if member.email else 'akashcse018@gmail.com'
+            
+            # Send email notification
+            send_mail(
+                f'New Contact Form Submission: {contact_message.subject}',
+                f'Name: {contact_message.name}\n'
+                f'Email: {contact_message.email}\n'
+                f'Team Member: {contact_message.team_member or "Not specified"}\n'
+                f'Department: {contact_message.get_department_display() or "Not specified"}\n'
+                f'Inquiry Type: {contact_message.get_inquiry_type_display()}\n'
+                f'Message: {contact_message.message}',
+                settings.DEFAULT_FROM_EMAIL,
+                [recipient_email],
+                fail_silently=False,
+            )
+            
+            messages.success(request, f'Your message has been sent to {member.name} successfully!')
+            return redirect('developer_contact', member_slug=member_slug)
+    else:
+        form = ContactForm()
+    
+    return render(request, 'core/developer_contact.html', {
+        'section': 'contact',
+        'form': form,
+        'member': member,
+        'member_data': {
+            'name': member.name,
+            'role': member.role,
+            'email': member.email,
+            'phone': member.phone,
+            'image': member.image,
+            'location': member.location,
+        }
     })

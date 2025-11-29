@@ -817,7 +817,7 @@
             
             <div class="cta-container">
                 <div class="action-buttons">
-                    <a href="{% url 'contact' %}?team_member={{ member.name|urlencode }}" class="btn btn-primary">
+                    <a href="{% url 'developer_contact' member.slug|default:member.name|slugify %}" class="btn btn-primary">
                         <i class="fas fa-handshake"></i> Work with Me
                     </a>
                     <a href="#portfolio" class="btn btn-outline scroll-link">
@@ -965,7 +965,7 @@
             <h2>Ready to Start Your Project?</h2>
             <p>Let's collaborate and bring your ideas to life!</p>
             <div class="cta-buttons">
-                <a href="{% url 'contact' %}?team_member={{ member.name|urlencode }}" class="btn btn-primary btn-lg">
+                <a href="{% url 'developer_contact' member.slug|default:member.name|slugify %}" class="btn btn-primary btn-lg">
                     <i class="fas fa-paper-plane"></i> Get in Touch
                 </a>
                 <a href="#" class="btn btn-outline btn-lg schedule-meeting">
